@@ -17,6 +17,25 @@
 //   I-type ALU          : 4 cycles
 // =============================================================================
 
+// =============================================================================
+// Module: MiniMIPS_MultiCycle (Top Level)
+// Project: MiniMIPS MultiCycle Datapath
+// Description: Complete MiniMIPS processor using a multicycle datapath
+//
+// Supported Instructions:
+//   R-Type : ADD, ADDU, SUB, AND, OR, XOR, NOR, SLT, SLTU, SLL, SRL, SRA, JR, JALR
+//   I-Type : ADDI, ADDIU, ANDI, ORI, XORI, SLTI, LUI, LW, SW, LB, SB, BEQ, BNE
+//   J-Type : J, JAL
+//
+// MultiCycle CPI (Cycles Per Instruction):
+//   R-type instructions : 4 cycles
+//   LW                  : 5 cycles
+//   SW                  : 4 cycles
+//   Branch (BEQ/BNE)    : 3 cycles
+//   Jump (J/JAL)        : 3 cycles
+//   I-type ALU          : 4 cycles
+// =============================================================================
+
 `timescale 1ns/1ps
 
 module minimips_multicycle (
@@ -203,9 +222,12 @@ module minimips_multicycle (
                    (ALUSrcA == 2'b10) ? {27'h0, Shamt} :
                                         RegA;
 
+    // Dynamic Immediate Extension (Zero-extend for logical ANDI/ORI/XORI, Sign-extend for arithmetic)
+    wire [31:0] ExtImm = (IR[31:26] == 6'h0C || IR[31:26] == 6'h0D || IR[31:26] == 6'h0E) ? ZeroExt_Imm : SignExt_Imm;
+
     assign ALU_B = (ALUSrcB == 2'b00) ? RegB       :
                    (ALUSrcB == 2'b01) ? 32'd4       :
-                   (ALUSrcB == 2'b10) ? SignExt_Imm :
+                   (ALUSrcB == 2'b10) ? ExtImm      :
                    (ALUSrcB == 2'b11) ? ShiftedImm  :
                                         RegB;
 
