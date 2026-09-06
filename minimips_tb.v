@@ -3,7 +3,7 @@
 // Project : MiniMIPS MultiCycle Datapath
 // Author  : Hari Vyas (23BEC063)
 // Date    : 2026
-// Desc    : Self-checking testbench — tests all instruction types
+// Desc    : Self-checking testbench  tests all instruction types
 //           ADD, SUB, AND, OR, XOR, NOR, SLL, SLT
 //           ADDI, ORI, LW, SW, BEQ, BNE, J
 // =============================================================================
@@ -36,7 +36,7 @@ module minimips_tb;
     integer cycle_count;
 
     // =========================================================================
-    // INSTANTIATE THE PROCESSOR (UUT — Unit Under Test)
+    // INSTANTIATE THE PROCESSOR (UUT  Unit Under Test)
     // =========================================================================
     minimips_multicycle uut (
         .clk          (clk),
@@ -50,7 +50,7 @@ module minimips_tb;
     );
 
     // =========================================================================
-    // CLOCK GENERATION — 10ns period = 100MHz
+    // CLOCK GENERATION â 10ns period = 100MHz
     // =========================================================================
     initial clk = 0;
     always #5 clk = ~clk;
@@ -63,7 +63,7 @@ module minimips_tb;
     end
 
     // =========================================================================
-    // VCD DUMP — for GTKWave viewing
+    // VCD DUMP â for GTKWave viewing
     // =========================================================================
     initial begin
         $dumpfile("minimips_wave.vcd");
@@ -71,7 +71,7 @@ module minimips_tb;
     end
 
     // =========================================================================
-    // HELPER TASK — Check Register Value
+    // HELPER TASK  Check Register Value
     // =========================================================================
     task check_reg;
         input [4:0]  reg_num;
@@ -93,7 +93,7 @@ module minimips_tb;
     endtask
 
     // =========================================================================
-    // HELPER TASK — Check Memory Value
+    // HELPER TASK Check Memory Value
     // =========================================================================
     task check_mem;
         input [7:0]  word_addr;
@@ -115,7 +115,7 @@ module minimips_tb;
     endtask
 
     // =========================================================================
-    // HELPER TASK — Wait N cycles
+    // HELPER TASK  Wait N cycles
     // =========================================================================
     task wait_cycles;
         input integer n;
@@ -136,7 +136,7 @@ module minimips_tb;
         cycle_count = 0;
 
         $display("=======================================================");
-        $display("  MiniMIPS MultiCycle Datapath — Testbench");
+        $display("  MiniMIPS MultiCycle Datapath â Testbench");
         $display("  Author : Hari Vyas | Roll: 23BEC063");
         $display("  Email  : 23bec063@nirmauni.ac.in");
         $display("=======================================================");
@@ -150,16 +150,16 @@ module minimips_tb;
         uut.imem.mem[1]  = 32'h20090014;
         // ADD  $t2, $t0, $t1      $t2 = 30
         uut.imem.mem[2]  = 32'h01095020;
-        // SUB  $t3, $t1, $t0      $t3 = 10
-        uut.imem.mem[3]  = 32'h01284822;
+        // SUB  $t3, $t1, $t0      $t3 = 10 (rd = $11: 01285822)
+        uut.imem.mem[3]  = 32'h01285822;
         // AND  $t4, $t0, $t1      $t4 = 0  (10 & 20 = 0)
-        uut.imem.mem[4]  = 32'h01295824;
+        uut.imem.mem[4]  = 32'h01096024;
         // OR   $t5, $t0, $t1      $t5 = 30 (10 | 20 = 30)
-        uut.imem.mem[5]  = 32'h01296825;
+        uut.imem.mem[5]  = 32'h01096825;
         // XOR  $t6, $t0, $t1      $t6 = 30 (10 ^ 20 = 30)
-        uut.imem.mem[6]  = 32'h01297026;
+        uut.imem.mem[6]  = 32'h01097026;
         // NOR  $t7, $t0, $t1      $t7 = 0xFFFFFFE1
-        uut.imem.mem[7]  = 32'h01297827;
+        uut.imem.mem[7]  = 32'h01097827;
         // SLL  $s0, $t0, 2        $s0 = 40 (10 << 2)
         uut.imem.mem[8]  = 32'h00088080;
         // SLT  $s1, $t0, $t1      $s1 = 1  (10 < 20)
@@ -177,7 +177,7 @@ module minimips_tb;
         // ADDI $s5, $0, 5         $s5 = 5
         uut.imem.mem[15] = 32'h20150005;
         // BEQ  $s2, $t2, +1       branch taken (30==30, skip next)
-        uut.imem.mem[16] = 32'h114A0001;
+        uut.imem.mem[16] = 32'h124A0001;
         // ADDI $s6, $0, 99        SKIPPED by BEQ
         uut.imem.mem[17] = 32'h20160063;
         // ADDI $s6, $0, 77        $s6 = 77 (lands here after BEQ)
@@ -201,8 +201,8 @@ module minimips_tb;
         $display("[INFO] Reset released. Processor starting...\n");
 
         // =====================================================================
-        // RUN — enough cycles for all instructions to execute
-        // Each instruction: max 5 cycles × 23 instructions = 115 cycles
+        // RUN  enough cycles for all instructions to execute
+        // Each instruction: max 5 cycles Ã 23 instructions = 115 cycles
         // Add margin: wait 200 cycles
         // =====================================================================
         $display("========================================");
@@ -228,7 +228,7 @@ module minimips_tb;
         wait_cycles(120);
 
         // =====================================================================
-        // VERIFICATION — Check all results
+        // VERIFICATION  Check all results
         // =====================================================================
         $display("\n========================================");
         $display(" REGISTER FILE VERIFICATION");
@@ -284,9 +284,9 @@ module minimips_tb;
         end
         $display("=======================================================");
         if (fail_count == 0) begin
-            $display("  *** ALL TESTS PASSED — DESIGN VERIFIED ***");
+            $display("  *** ALL TESTS PASSED  DESIGN VERIFIED ***");
         end else begin
-            $display("  *** %0d TEST(S) FAILED — CHECK OUTPUT ***", fail_count);
+            $display("  *** %0d TEST(S) FAILED  CHECK OUTPUT ***", fail_count);
         end
         $display("=======================================================\n");
 
@@ -294,11 +294,11 @@ module minimips_tb;
     end
 
     // =========================================================================
-    // WATCHDOG — kills simulation if it runs too long
+    // WATCHDOG  kills simulation if it runs too long
     // =========================================================================
     initial begin
         #30000;
-        $display("[TIMEOUT] Simulation exceeded 30us — something is wrong");
+        $display("[TIMEOUT] Simulation exceeded 30us â something is wrong");
         $finish;
     end
 
