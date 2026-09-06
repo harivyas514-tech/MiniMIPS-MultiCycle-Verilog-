@@ -150,7 +150,7 @@ The `ControlUnit` controls the multi-cycle execution through 16 states:
 
 ## 🧪 Simulation & Verification Guide
 
-### 1. Using ModelSim / QuestaSim (Recommended)
+### 1. Using ModelSim / QuestaSim 
 
 1. Launch ModelSim / QuestaSim.
 2. Change directory to the project folder.
@@ -176,7 +176,7 @@ gtkwave minimips_wave.vcd
 
 ---
 
-## 📊 Testbench Verification Output Example
+## 📊 Testbench Verification Output
 
 The self-checking testbench (`minimips_tb.v`) automatically asserts all register and memory values after running the full instruction program:
 
